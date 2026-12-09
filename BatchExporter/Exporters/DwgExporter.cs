@@ -71,7 +71,44 @@ namespace BatchExporter.Exporters
                 PreserveCoincidentLines = true
             };
 
+            // SheetEX-style features
+            // Note: Revit API doesn't directly support OLE embedding or Xrefs in export options
+            // These would require post-processing the DWG files with a CAD library
+            // For now, we store the settings for future implementation
+
             return options;
+        }
+
+        public override IEnumerable<ExportResult> ExportBatch(Document doc, IEnumerable<View> views,
+            string outputFolder, ExportSettings settings)
+        {
+            var results = base.ExportBatch(doc, views, outputFolder, settings);
+
+            // Clean up .pcp files if requested (SheetEX feature)
+            if (settings.Dwg.CleanPcpFiles)
+            {
+                CleanPcpFiles(outputFolder, settings);
+            }
+
+            return results;
+        }
+
+        private void CleanPcpFiles(string outputFolder, ExportSettings settings)
+        {
+            try
+            {
+                var targetFolder = GetSubfolder(outputFolder, settings);
+                var pcpFiles = Directory.GetFiles(targetFolder, "*.pcp", SearchOption.TopDirectoryOnly);
+                foreach (var pcpFile in pcpFiles)
+                {
+                    try
+                    {
+                        File.Delete(pcpFile);
+                    }
+                    catch { }
+                }
+            }
+            catch { }
         }
 
         private ExportDWGSettings GetExportSetup(Document doc, string setupName)

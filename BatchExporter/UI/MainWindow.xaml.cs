@@ -1301,6 +1301,17 @@ namespace BatchExporter.UI
             // DWG settings
             _settings.Dwg.DwgVersion = (DwgVersion)DwgVersion.SelectedIndex;
             _settings.Dwg.Unit = (DwgUnit)DwgUnits.SelectedIndex;
+            _settings.Dwg.ExportViewsOnSheetsAsXrefs = DwgExportXrefs?.IsChecked == true;
+            _settings.Dwg.BindImagesAsOLE = DwgBindImages?.IsChecked == true;
+            _settings.Dwg.CleanPcpFiles = DwgCleanPcp?.IsChecked == true;
+
+            // DWF settings
+            _settings.Dwf.ExportAsDwfx = DwfFormatDwfx?.IsChecked == true;
+            _settings.Dwf.ExportObjectData = DwfExportObjectData?.IsChecked == true;
+            _settings.Dwf.ExportRoomsAndAreas = DwfExportAreas?.IsChecked == true;
+            _settings.Dwf.MergeViews = DwfMergeViews?.IsChecked == true;
+            _settings.Dwf.ImageFormat = DwfImageFormat?.SelectedIndex == 1 ? Models.DwfImageFormat.Lossy : Models.DwfImageFormat.Lossless;
+            _settings.Dwf.ImageQuality = (Models.DwfImageQuality)(DwfImageQuality?.SelectedIndex ?? 2);
 
             // NWC settings
             _settings.Nwc.ExportParts = NwcExportParts.IsChecked == true;

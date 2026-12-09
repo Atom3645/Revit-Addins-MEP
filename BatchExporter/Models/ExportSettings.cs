@@ -99,6 +99,9 @@ namespace BatchExporter.Models
         public string ExportSetupName { get; set; } = ""; // Use Revit's saved setup
         public bool ExportRoomsAndAreas { get; set; } = false;
         public bool MergeViews { get; set; } = false;
+        public bool ExportViewsOnSheetsAsXrefs { get; set; } = false; // Export views as external references
+        public bool BindImagesAsOLE { get; set; } = false; // Embed raster images as OLE objects (SheetEX feature)
+        public bool CleanPcpFiles { get; set; } = true; // Clean .pcp files after export
         public DwgVersion DwgVersion { get; set; } = DwgVersion.AutoCAD2018;
         public DwgUnit Unit { get; set; } = DwgUnit.Millimeter;
         public bool SharedCoordinates { get; set; } = false;
@@ -138,14 +141,23 @@ namespace BatchExporter.Models
     {
         public bool ExportObjectData { get; set; } = true;
         public bool ExportRoomsAndAreas { get; set; } = true;
+        public bool ExportAsDwfx { get; set; } = false; // Export as DWFx instead of DWF
+        public bool MergeViews { get; set; } = false; // Merge multiple views into single file
         public DwfImageFormat ImageFormat { get; set; } = DwfImageFormat.Lossless;
-        public int ImageQuality { get; set; } = 100;
+        public DwfImageQuality ImageQuality { get; set; } = DwfImageQuality.High;
     }
 
     public enum DwfImageFormat
     {
         Lossless,
         Lossy
+    }
+
+    public enum DwfImageQuality
+    {
+        Low,
+        Medium,
+        High
     }
 
     public class NwcSettings

@@ -587,9 +587,18 @@
 
                                 <TabItem x:Name="DwfSettingsTab" Header="DWF">
                                     <StackPanel Margin="10">
-                                        <TextBlock Text="DWF Export Settings" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,15"/>
+                                        <TextBlock Text="DWF/DWFx Export Settings" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,15"/>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                            <TextBlock Text="Format:" VerticalAlignment="Center" Width="100"/>
+                                            <RadioButton x:Name="DwfFormatDwf" Content="DWF" IsChecked="True" Margin="0,0,15,0"/>
+                                            <RadioButton x:Name="DwfFormatDwfx" Content="DWFx (Recommended)"/>
+                                        </StackPanel>
+
                                         <CheckBox x:Name="DwfExportObjectData" Content="Export object data" IsChecked="True" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="DwfExportAreas" Content="Export rooms and areas" IsChecked="True" Margin="0,0,0,10"/>
+                                        <CheckBox x:Name="DwfExportAreas" Content="Export rooms and areas" IsChecked="True" Margin="0,0,0,6"/>
+                                        <CheckBox x:Name="DwfMergeViews" Content="Merge views into single file" Margin="0,0,0,10"/>
+
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                                             <TextBlock Text="Image Format:" VerticalAlignment="Center" Width="100"/>
                                             <ComboBox x:Name="DwfImageFormat" Width="150" Padding="6">
