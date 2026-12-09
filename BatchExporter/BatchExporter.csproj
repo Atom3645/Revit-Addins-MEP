@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Revit 2025+ requires .NET 8 -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <AssemblyName>BatchExporter</AssemblyName>
+    <RootNamespace>BatchExporter</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Your Company</Authors>
+    <Description>Professional batch export add-in for Autodesk Revit</Description>
+    <Copyright>Copyright © 2026</Copyright>
+
+    <!-- Suppress assembly version conflicts with Revit -->
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+
+    <!-- Revit API paths - adjust for your Revit version -->
+    <RevitVersion>2025</RevitVersion>
+    <RevitApiPath>C:\Program Files\Autodesk\Revit $(RevitVersion)</RevitApiPath>
+
+    <!-- Ensure dependencies are copied to output -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Revit API References -->
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitApiPath)\RevitAPI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitApiPath)\RevitAPIUI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AdWindows">
+      <HintPath>$(RevitApiPath)\AdWindows.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UIFramework">
+      <HintPath>$(RevitApiPath)\UIFramework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+
+    <!-- For IFC Export -->
+    <Reference Include="RevitAPIIFC" Condition="Exists('$(RevitApiPath)\RevitAPIIFC.dll')">
+      <HintPath>$(RevitApiPath)\RevitAPIIFC.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Embedded Resource Icons for WPF -->
+    <Resource Include="Resources\**\*.png" />
+    <Resource Include="Resources\**\*.ico" />
+  </ItemGroup>
+
+  <!-- Post-build: Copy to Revit Addins folder -->
+  <Target Name="CopyToRevitAddins" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug'">
+    <PropertyGroup>
+      <AddinsFolder>$(AppData)\Autodesk\Revit\Addins\$(RevitVersion)</AddinsFolder>
+    </PropertyGroup>
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(AddinsFolder)" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(AddinsFolder)" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+    <Copy SourceFiles="$(TargetDir)Newtonsoft.Json.dll" DestinationFolder="$(AddinsFolder)" />
+  </Target>
+
+</Project>
