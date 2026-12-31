@@ -901,12 +901,12 @@ namespace BatchExporter.UI
             }
         }
 
-        private DataGridCell GetDataGridCell(FrameworkElement element)
+        private System.Windows.Controls.DataGridCell GetDataGridCell(FrameworkElement element)
         {
             var current = element;
             while (current != null)
             {
-                if (current is DataGridCell cell)
+                if (current is System.Windows.Controls.DataGridCell cell)
                     return cell;
                 current = System.Windows.Media.VisualTreeHelper.GetParent(current) as FrameworkElement;
             }
@@ -1313,22 +1313,76 @@ namespace BatchExporter.UI
             _settings.Dwf.ImageFormat = DwfImageFormat?.SelectedIndex == 1 ? Models.DwfImageFormat.Lossy : Models.DwfImageFormat.Lossless;
             _settings.Dwf.ImageQuality = (Models.DwfImageQuality)(DwfImageQuality?.SelectedIndex ?? 2);
 
-            // NWC settings
-            _settings.Nwc.ExportParts = NwcExportParts.IsChecked == true;
-            _settings.Nwc.ExportRoomGeometry = NwcExportRoomGeometry.IsChecked == true;
-            _settings.Nwc.ExportRoomAsAttribute = NwcExportRoomAttr.IsChecked == true;
-            _settings.Nwc.ExportLinks = NwcExportLinks.IsChecked == true;
-            _settings.Nwc.ExportElementIds = NwcExportElementIds.IsChecked == true;
-            _settings.Nwc.DivideFileIntoLevels = NwcDivideByLevels.IsChecked == true;
-            _settings.Nwc.FacetingFactor = NwcFaceting.Value;
+            // NWC settings - Export Scope
+            if (NwcScopeEntireProject?.IsChecked == true) _settings.Nwc.ExportScope = NwcExportScope.EntireProject;
+            else if (NwcScopeCurrentView?.IsChecked == true) _settings.Nwc.ExportScope = NwcExportScope.CurrentView;
+            else if (NwcScopeSelection?.IsChecked == true) _settings.Nwc.ExportScope = NwcExportScope.Selection;
 
-            // IFC settings
-            var ifcVersionIndex = IfcVersion.SelectedIndex;
-            _settings.Ifc.IfcVersion = ifcVersionIndex == 0 ? "IFC2x3" : (ifcVersionIndex == 2 ? "IFC4RV" : "IFC4");
-            _settings.Ifc.ExportBaseQuantities = IfcBaseQuantities.IsChecked == true;
-            _settings.Ifc.IncludeSpaces = IfcIncludeSpaces.IsChecked == true;
-            _settings.Ifc.ExportLinkedFiles = IfcLinkedFiles.IsChecked == true;
-            _settings.Ifc.Export2DElements = Ifc2DElements.IsChecked == true;
+            if (NwcCoordsShared?.IsChecked == true) _settings.Nwc.Coordinates = NwcCoordinates.Shared;
+            else if (NwcCoordsInternal?.IsChecked == true) _settings.Nwc.Coordinates = NwcCoordinates.Internal;
+
+            _settings.Nwc.FacetingFactor = NwcFaceting?.Value ?? 1.0;
+
+            // NWC Convert Options
+            _settings.Nwc.ConvertLinks = NwcConvertLinks?.IsChecked == true;
+            _settings.Nwc.ConvertLinkedCAD = NwcConvertLinkedCAD?.IsChecked == true;
+            _settings.Nwc.ConvertParts = NwcConvertParts?.IsChecked == true;
+            _settings.Nwc.ConvertRoomGeometry = NwcConvertRoomGeometry?.IsChecked == true;
+            _settings.Nwc.ConvertRoomAsAttribute = NwcConvertRoomAttr?.IsChecked == true;
+
+            // NWC Element Properties
+            _settings.Nwc.ExportElementIds = NwcExportElementIds?.IsChecked == true;
+            _settings.Nwc.ExportUrls = NwcExportUrls?.IsChecked == true;
+            _settings.Nwc.ConvertElementProperties = NwcExportProperties?.IsChecked == true;
+
+            // NWC Options
+            _settings.Nwc.DivideFileIntoLevels = NwcDivideByLevels?.IsChecked == true;
+            _settings.Nwc.ExportRooms = NwcExportRooms?.IsChecked == true;
+            _settings.Nwc.FindMissingMaterials = NwcFindMissing?.IsChecked == true;
+
+            // NWC View Geometry
+            _settings.Nwc.UseViewGeometry = NwcUseViewGeometry?.IsChecked == true;
+            _settings.Nwc.ExportScopeBoxes = NwcExportScopeBox?.IsChecked == true;
+            _settings.Nwc.ExportRefPlanes = NwcExportRefPlanes?.IsChecked == true;
+
+            // IFC settings - Version & File Type
+            _settings.Ifc.Version = (IfcVersion)IfcVersion.SelectedIndex;
+            _settings.Ifc.FileType = (IfcFileType)IfcFileType.SelectedIndex;
+            _settings.Ifc.PhaseToExport = (IfcPhaseExport)IfcPhaseToExport.SelectedIndex;
+            _settings.Ifc.SpaceBoundaries = (IfcSpaceBoundaryLevel)IfcSpaceBoundaries.SelectedIndex;
+
+            // IFC General Options
+            _settings.Ifc.SplitWallsColumnsByLevel = IfcSplitWallsColumns?.IsChecked == true;
+            _settings.Ifc.IncludeSteelElements = IfcIncludeSteelElements?.IsChecked == true;
+            _settings.Ifc.ExportBaseQuantities = IfcExportBaseQuantities?.IsChecked == true;
+            _settings.Ifc.ExportBoundingBox = IfcExportBoundingBox?.IsChecked == true;
+            _settings.Ifc.Export2DPlanViewElements = IfcExport2DPlanViewElements?.IsChecked == true;
+            _settings.Ifc.ExportLinkedFilesAsSeparate = IfcExportLinkedFiles?.IsChecked == true;
+            _settings.Ifc.ExportOnlyVisibleElements = IfcExportOnlyVisibleElements?.IsChecked == true;
+            _settings.Ifc.ExportRoomsIn3DViews = IfcExportRoomsInView?.IsChecked == true;
+            _settings.Ifc.ExportPartsAsBuildingElements = IfcExportPartsAsBuildingElements?.IsChecked == true;
+            _settings.Ifc.ExportSolidModels = IfcExportSolidModelRep?.IsChecked == true;
+            _settings.Ifc.UseActiveViewGeometry = IfcUseActiveViewGeometry?.IsChecked == true;
+            _settings.Ifc.UseFamilyTypeNameForIfcType = IfcUseFamilyTypeNameForIfcType?.IsChecked == true;
+            _settings.Ifc.UseRevitNameAsEntityName = IfcUseVisibleRevitNameAsEntityName?.IsChecked == true;
+
+            // IFC Coordinates
+            if (IfcCoordsShared?.IsChecked == true) _settings.Ifc.CoordinateBase = IfcCoordinateBase.SharedCoordinates;
+            else if (IfcCoordsSurveyPoint?.IsChecked == true) _settings.Ifc.CoordinateBase = IfcCoordinateBase.SurveyPoint;
+            else if (IfcCoordsProjectBase?.IsChecked == true) _settings.Ifc.CoordinateBase = IfcCoordinateBase.ProjectBasePoint;
+            else if (IfcCoordsInternal?.IsChecked == true) _settings.Ifc.CoordinateBase = IfcCoordinateBase.InternalOrigin;
+
+            _settings.Ifc.IncludeSiteElevation = IfcIncludeSiteElevation?.IsChecked == true;
+
+            // IFC Property Sets
+            _settings.Ifc.ExportIFCCommonPropertySets = IfcExportIFCCommonPropertySets?.IsChecked == true;
+            _settings.Ifc.ExportRevitPropertySets = IfcExportRevitPropertySets?.IsChecked == true;
+            _settings.Ifc.ExportSchedulesAsPsets = IfcExportSchedulesAsPsets?.IsChecked == true;
+            _settings.Ifc.ExportUserDefinedPsets = IfcExportUserDefinedPsets?.IsChecked == true;
+            _settings.Ifc.ExportParameterMappingTable = IfcExportParameterMappingTable?.IsChecked == true;
+
+            // IFC Level of Detail
+            _settings.Ifc.LevelOfDetail = (IfcLevelOfDetail)(IfcLevelOfDetail?.SelectedIndex ?? 2);
 
             // Image settings
             _settings.Image.PixelSize = int.Parse(((ComboBoxItem)ImgPixelSize.SelectedItem)?.Content.ToString() ?? "4096");

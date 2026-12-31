@@ -1,0 +1,321 @@
+<UserControl x:Class="NineE.ModellingToolkit.UI.Panes.ClashAvoidancePane"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Name="ClashAvoidancePaneRoot"
+             d:DesignHeight="700" d:DesignWidth="300">
+
+    <UserControl.Resources>
+        <!-- Light Mode Colors (default) -->
+        <SolidColorBrush x:Key="PanelBackground" Color="#F5F5F5"/>
+        <SolidColorBrush x:Key="CardBackground" Color="White"/>
+        <SolidColorBrush x:Key="ButtonBackground" Color="#FAFAFA"/>
+        <SolidColorBrush x:Key="ButtonBorder" Color="#DDDDDD"/>
+        <SolidColorBrush x:Key="ButtonHover" Color="#D8D8D8"/>
+        <SolidColorBrush x:Key="ButtonPressed" Color="#C0C0C0"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#A71B2D"/>
+        <SolidColorBrush x:Key="AccentDark" Color="#8B1624"/>
+        <SolidColorBrush x:Key="AccentLight" Color="#C42035"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#333333"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#666666"/>
+        <SolidColorBrush x:Key="SectionBorder" Color="#E0E0E0"/>
+        <SolidColorBrush x:Key="TipBackground" Color="#FFF8E1"/>
+        <SolidColorBrush x:Key="TipBorder" Color="#FFE082"/>
+        <SolidColorBrush x:Key="InputBackground" Color="White"/>
+        <SolidColorBrush x:Key="HoverText" Color="#2F4F4F"/> <!-- Dark slate gray / gunmetal for hover text -->
+
+        <!-- Icon Button Style (no hover highlight rectangle) - same as MEP Tools pane -->
+        <Style x:Key="IconButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.7"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Button Style with custom template to prevent Windows default focus styling -->
+        <Style x:Key="ToolButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{DynamicResource ButtonBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorder}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource ButtonHover}"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource HoverText}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource ButtonPressed}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource HoverText}"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Primary Button Style with custom template -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Background" Value="{DynamicResource AccentColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentDark}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource AccentLight}"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource AccentDark}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Section Header Style -->
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <!-- Label Style -->
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+
+        <!-- Card Style -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SectionBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Border x:Name="MainBorder" Background="{DynamicResource PanelBackground}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="12">
+
+                <!-- Header with Dark Mode Icon Button -->
+                <Border Background="{DynamicResource AccentColor}" CornerRadius="6" Padding="16,12" Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Clash Avoidance" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="Detect and resolve MEP clashes" FontSize="11" Foreground="#FFCCCC" Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <!-- Dark Mode Icon Button (Sun/Moon) - same as MEP Tools pane -->
+                        <Button Grid.Column="1" x:Name="btnDarkMode" Click="DarkMode_Click"
+                                Style="{StaticResource IconButtonStyle}"
+                                ToolTip="Toggle Dark/Light Mode" Padding="8,4">
+                            <TextBlock x:Name="txtDarkModeIcon" Text="&#x2600;&#xFE0F;" FontSize="18" Foreground="White"/>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <!-- Quick Actions -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="QUICK ACTIONS" Style="{StaticResource SectionHeaderStyle}"/>
+                        <UniformGrid Columns="2" Margin="0,4,0,0">
+                            <Button Style="{StaticResource ToolButtonStyle}" Click="ClashCheck_Click" Margin="0,0,4,0">
+                                <StackPanel>
+                                    <TextBlock Text="🔍" FontSize="16"/>
+                                    <TextBlock Text="Check" FontSize="11"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource ToolButtonStyle}" Click="ClashReport_Click" Margin="4,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="📋" FontSize="16"/>
+                                    <TextBlock Text="Report" FontSize="11"/>
+                                </StackPanel>
+                            </Button>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Obstacle Selection -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="1. SELECT OBSTACLES" Style="{StaticResource SectionHeaderStyle}"/>
+                        <TextBlock Text="Select structural/architectural elements to avoid:" Style="{StaticResource LabelStyle}"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button x:Name="btnSelectObstacles" Style="{StaticResource ToolButtonStyle}"
+                                    Click="SelectObstacles_Click" Width="140">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="🎯" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Select Obstacles"/>
+                                </StackPanel>
+                            </Button>
+                            <TextBlock x:Name="txtObstacleCount" Text="0 selected"
+                                       VerticalAlignment="Center" Margin="12,0,0,0"
+                                       Foreground="{DynamicResource TextSecondary}" FontSize="11"/>
+                        </StackPanel>
+
+                        <CheckBox x:Name="chkIncludeLinked" Content="Include linked models"
+                                  Margin="0,8,0,0" IsChecked="True"
+                                  Foreground="{DynamicResource TextPrimary}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- MEP Selection -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="2. SELECT MEP ELEMENTS" Style="{StaticResource SectionHeaderStyle}"/>
+                        <TextBlock Text="Select ducts, pipes, or cable trays to reroute:" Style="{StaticResource LabelStyle}"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button x:Name="btnSelectMep" Style="{StaticResource ToolButtonStyle}"
+                                    Click="SelectMep_Click" Width="140">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="🔧" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Select MEP"/>
+                                </StackPanel>
+                            </Button>
+                            <TextBlock x:Name="txtMepCount" Text="0 selected"
+                                       VerticalAlignment="Center" Margin="12,0,0,0"
+                                       Foreground="{DynamicResource TextSecondary}" FontSize="11"/>
+                        </StackPanel>
+
+                        <!-- Category Filter -->
+                        <TextBlock Text="Or filter by category:" Style="{StaticResource LabelStyle}" Margin="0,12,0,0"/>
+                        <WrapPanel Margin="0,4,0,0">
+                            <CheckBox x:Name="chkDucts" Content="Ducts" Margin="0,0,12,4" IsChecked="True"
+                                      Foreground="{DynamicResource TextPrimary}"/>
+                            <CheckBox x:Name="chkPipes" Content="Pipes" Margin="0,0,12,4" IsChecked="True"
+                                      Foreground="{DynamicResource TextPrimary}"/>
+                            <CheckBox x:Name="chkCableTrays" Content="Cable Trays" Margin="0,0,12,4"
+                                      Foreground="{DynamicResource TextPrimary}"/>
+                            <CheckBox x:Name="chkConduits" Content="Conduits" Margin="0,0,12,4"
+                                      Foreground="{DynamicResource TextPrimary}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Reroute Options -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="3. REROUTE OPTIONS" Style="{StaticResource SectionHeaderStyle}"/>
+
+                        <!-- Direction -->
+                        <TextBlock Text="Preferred direction:" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox x:Name="cmbDirection" Margin="0,4,0,0" SelectedIndex="0"
+                                  Background="{DynamicResource InputBackground}">
+                            <ComboBoxItem Content="Go over (top)"/>
+                            <ComboBoxItem Content="Go under (bottom)"/>
+                            <ComboBoxItem Content="Go around (side)"/>
+                        </ComboBox>
+
+                        <!-- Bend Angle -->
+                        <TextBlock Text="Bend angle:" Style="{StaticResource LabelStyle}" Margin="0,12,0,0"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <RadioButton x:Name="rb90Degree" Content="90°" IsChecked="True"
+                                         Margin="0,0,16,0" Foreground="{DynamicResource TextPrimary}"/>
+                            <RadioButton x:Name="rb45Degree" Content="45°"
+                                         Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Execute Button -->
+                <Button Style="{StaticResource PrimaryButtonStyle}" Click="AvoidClashes_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⚡" FontSize="16" Margin="0,0,8,0"/>
+                        <TextBlock Text="AVOID CLASHES" FontSize="13" FontWeight="Bold"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- Results Panel -->
+                <Border x:Name="pnlResults" Style="{StaticResource CardStyle}" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="RESULTS" Style="{StaticResource SectionHeaderStyle}"/>
+                        <TextBlock x:Name="txtResults" TextWrapping="Wrap" FontSize="11"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Footer Tip -->
+                <Border Margin="0,8,0,0" Padding="10" Background="{DynamicResource TipBackground}"
+                        CornerRadius="4" BorderBrush="{DynamicResource TipBorder}" BorderThickness="1">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="💡" Margin="0,0,8,0"/>
+                        <TextBlock Text="Keep this panel open while modeling. Changes are applied immediately and can be undone with Ctrl+Z."
+                                   TextWrapping="Wrap" FontSize="11" Foreground="#5D4037"/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

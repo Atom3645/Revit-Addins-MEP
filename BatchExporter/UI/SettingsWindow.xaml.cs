@@ -43,18 +43,17 @@ namespace BatchExporter.UI
             DwgSetupName.Text = _settings.Dwg.ExportSetupName ?? "";
 
             // IFC Settings
-            SetComboByIfcVersion(IfcVersion, _settings.Ifc.IfcVersion);
+            IfcVersion.SelectedIndex = (int)_settings.Ifc.Version;
             IfcBaseQuantities.IsChecked = _settings.Ifc.ExportBaseQuantities;
-            IfcIncludeSpaces.IsChecked = _settings.Ifc.IncludeSpaces;
-            IfcLinkedFiles.IsChecked = _settings.Ifc.ExportLinkedFiles;
-            Ifc2DElements.IsChecked = _settings.Ifc.Export2DElements;
-            IfcSitePlacement.SelectedIndex = _settings.Ifc.SitePlacement == "SharedCoordinates" ? 0 : 1;
+            IfcLinkedFiles.IsChecked = _settings.Ifc.ExportLinkedFilesAsSeparate;
+            Ifc2DElements.IsChecked = _settings.Ifc.Export2DPlanViewElements;
+            IfcSitePlacement.SelectedIndex = (int)_settings.Ifc.CoordinateBase;
 
             // NWC Settings
-            NwcExportParts.IsChecked = _settings.Nwc.ExportParts;
-            NwcExportRoomGeometry.IsChecked = _settings.Nwc.ExportRoomGeometry;
-            NwcExportRoomAsAttribute.IsChecked = _settings.Nwc.ExportRoomAsAttribute;
-            NwcExportLinks.IsChecked = _settings.Nwc.ExportLinks;
+            NwcExportParts.IsChecked = _settings.Nwc.ConvertParts;
+            NwcExportRoomGeometry.IsChecked = _settings.Nwc.ConvertRoomGeometry;
+            NwcExportRoomAsAttribute.IsChecked = _settings.Nwc.ConvertRoomAsAttribute;
+            NwcExportLinks.IsChecked = _settings.Nwc.ConvertLinks;
             NwcExportElementIds.IsChecked = _settings.Nwc.ExportElementIds;
             NwcDivideByLevels.IsChecked = _settings.Nwc.DivideFileIntoLevels;
             NwcCoordinates.SelectedIndex = _settings.Nwc.Coordinates == ModelNwcCoordinates.Shared ? 0 : 1;
@@ -87,23 +86,22 @@ namespace BatchExporter.UI
             _settings.Dwg.ExportSetupName = DwgSetupName.Text;
 
             // IFC Settings
-            _settings.Ifc.IfcVersion = GetIfcVersionFromCombo(IfcVersion);
+            _settings.Ifc.Version = (Models.IfcVersion)IfcVersion.SelectedIndex;
             _settings.Ifc.ExportBaseQuantities = IfcBaseQuantities.IsChecked == true;
-            _settings.Ifc.IncludeSpaces = IfcIncludeSpaces.IsChecked == true;
-            _settings.Ifc.ExportLinkedFiles = IfcLinkedFiles.IsChecked == true;
-            _settings.Ifc.Export2DElements = Ifc2DElements.IsChecked == true;
-            _settings.Ifc.SitePlacement = IfcSitePlacement.SelectedIndex == 0 ? "SharedCoordinates" : "SiteTransform";
+            _settings.Ifc.ExportLinkedFilesAsSeparate = IfcLinkedFiles.IsChecked == true;
+            _settings.Ifc.Export2DPlanViewElements = Ifc2DElements.IsChecked == true;
+            _settings.Ifc.CoordinateBase = (Models.IfcCoordinateBase)IfcSitePlacement.SelectedIndex;
 
             // NWC Settings
-            _settings.Nwc.ExportParts = NwcExportParts.IsChecked == true;
-            _settings.Nwc.ExportRoomGeometry = NwcExportRoomGeometry.IsChecked == true;
-            _settings.Nwc.ExportRoomAsAttribute = NwcExportRoomAsAttribute.IsChecked == true;
-            _settings.Nwc.ExportLinks = NwcExportLinks.IsChecked == true;
+            _settings.Nwc.ConvertParts = NwcExportParts.IsChecked == true;
+            _settings.Nwc.ConvertRoomGeometry = NwcExportRoomGeometry.IsChecked == true;
+            _settings.Nwc.ConvertRoomAsAttribute = NwcExportRoomAsAttribute.IsChecked == true;
+            _settings.Nwc.ConvertLinks = NwcExportLinks.IsChecked == true;
             _settings.Nwc.ExportElementIds = NwcExportElementIds.IsChecked == true;
             _settings.Nwc.DivideFileIntoLevels = NwcDivideByLevels.IsChecked == true;
             _settings.Nwc.Coordinates = NwcCoordinates.SelectedIndex == 0
                 ? ModelNwcCoordinates.Shared
-                : ModelNwcCoordinates.Project;
+                : ModelNwcCoordinates.Internal;
             _settings.Nwc.FacetingFactor = NwcFaceting.Value;
 
             // Image Settings
@@ -180,21 +178,6 @@ namespace BatchExporter.UI
             if (combo.SelectedIndex == 3) return ModelDwgUnit.Inch;
             if (combo.SelectedIndex == 4) return ModelDwgUnit.Foot;
             return ModelDwgUnit.Millimeter;
-        }
-
-        private void SetComboByIfcVersion(ComboBox combo, string version)
-        {
-            var v = version?.ToUpperInvariant() ?? "";
-            if (v == "IFC2X3") combo.SelectedIndex = 0;
-            else if (v == "IFC4RV") combo.SelectedIndex = 2;
-            else combo.SelectedIndex = 1; // IFC4
-        }
-
-        private string GetIfcVersionFromCombo(ComboBox combo)
-        {
-            if (combo.SelectedIndex == 0) return "IFC2x3";
-            if (combo.SelectedIndex == 2) return "IFC4RV";
-            return "IFC4";
         }
 
         private void SetComboByPixelSize(ComboBox combo, int size)

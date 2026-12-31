@@ -1,0 +1,255 @@
+{
+  "packageGovernance": {
+    "totalDistinctPackages": 6,
+    "totalVersionDriftInstances": 0,
+    "targetFramework": "net11.0",
+    "packages": [
+      {
+        "name": "Newtonsoft.Json",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "13.0.4",
+        "isCompatible": true,
+        "description": "NuGet package upgrade is recommended",
+        "versions": [
+          {
+            "version": "13.0.3",
+            "projects": [
+              "BatchExporter"
+            ],
+            "isRecommended": false
+          }
+        ],
+        "upgrade": {
+          "newVersion": "13.0.4"
+        }
+      },
+      {
+        "name": "Nice3point.Revit.Api.AdWindows",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2022.1.80",
+        "isCompatible": false,
+        "description": "NuGet package is incompatible",
+        "versions": [
+          {
+            "version": "2025.4.60",
+            "projects": [
+              "BatchExporter"
+            ],
+            "isRecommended": false
+          }
+        ],
+        "upgrade": {
+          "newVersion": "2022.1.80"
+        }
+      },
+      {
+        "name": "Nice3point.Revit.Api.RevitAPI",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2022.1.80",
+        "isCompatible": false,
+        "description": "NuGet package is incompatible",
+        "versions": [
+          {
+            "version": "2025.4.60",
+            "projects": [
+              "BatchExporter"
+            ],
+            "isRecommended": false
+          }
+        ],
+        "upgrade": {
+          "newVersion": "2022.1.80"
+        }
+      },
+      {
+        "name": "Nice3point.Revit.Api.RevitAPIIFC",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2022.1.80",
+        "isCompatible": false,
+        "description": "NuGet package is incompatible",
+        "versions": [
+          {
+            "version": "2025.4.60",
+            "projects": [
+              "BatchExporter"
+            ],
+            "isRecommended": false
+          }
+        ],
+        "upgrade": {
+          "newVersion": "2022.1.80"
+        }
+      },
+      {
+        "name": "Nice3point.Revit.Api.RevitAPIUI",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2022.1.80",
+        "isCompatible": false,
+        "description": "NuGet package is incompatible",
+        "versions": [
+          {
+            "version": "2025.4.60",
+            "projects": [
+              "BatchExporter"
+            ],
+            "isRecommended": false
+          }
+        ],
+        "upgrade": {
+          "newVersion": "2022.1.80"
+        }
+      },
+      {
+        "name": "Nice3point.Revit.Api.UIFramework",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2022.1.80",
+        "isCompatible": false,
+        "description": "NuGet package is incompatible",
+        "versions": [
+          {
+            "version": "2025.4.60",
+            "projects": [
+              "BatchExporter"
+            ],
+            "isRecommended": false
+          }
+        ],
+        "upgrade": {
+          "newVersion": "2022.1.80"
+        }
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": "BatchExporter",
+      "path": "BatchExporter\\BatchExporter.csproj",
+      "isSdk": true,
+      "currentFrameworks": [
+        "net8.0-windows"
+      ],
+      "targetFramework": "net11.0",
+      "dependencies": {
+        "packages": [
+          {
+            "name": "Newtonsoft.Json",
+            "version": "13.0.3",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "BatchExporter\\BatchExporter.csproj"
+              }
+            ],
+            "description": "NuGet package upgrade is recommended",
+            "compatibility": "valid",
+            "recommendedVersion": "13.0.4",
+            "upgrade": {
+              "newVersion": "13.0.4"
+            }
+          },
+          {
+            "name": "Nice3point.Revit.Api.AdWindows",
+            "version": "2025.4.60",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "BatchExporter\\BatchExporter.csproj"
+              }
+            ],
+            "description": "NuGet package is incompatible",
+            "compatibility": "newVersionNeeded",
+            "recommendedVersion": "2022.1.80",
+            "upgrade": {
+              "newVersion": "2022.1.80"
+            }
+          },
+          {
+            "name": "Nice3point.Revit.Api.RevitAPI",
+            "version": "2025.4.60",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "BatchExporter\\BatchExporter.csproj"
+              }
+            ],
+            "description": "NuGet package is incompatible",
+            "compatibility": "newVersionNeeded",
+            "recommendedVersion": "2022.1.80",
+            "upgrade": {
+              "newVersion": "2022.1.80"
+            }
+          },
+          {
+            "name": "Nice3point.Revit.Api.RevitAPIIFC",
+            "version": "2025.4.60",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "BatchExporter\\BatchExporter.csproj"
+              }
+            ],
+            "description": "NuGet package is incompatible",
+            "compatibility": "newVersionNeeded",
+            "recommendedVersion": "2022.1.80",
+            "upgrade": {
+              "newVersion": "2022.1.80"
+            }
+          },
+          {
+            "name": "Nice3point.Revit.Api.RevitAPIUI",
+            "version": "2025.4.60",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "BatchExporter\\BatchExporter.csproj"
+              }
+            ],
+            "description": "NuGet package is incompatible",
+            "compatibility": "newVersionNeeded",
+            "recommendedVersion": "2022.1.80",
+            "upgrade": {
+              "newVersion": "2022.1.80"
+            }
+          },
+          {
+            "name": "Nice3point.Revit.Api.UIFramework",
+            "version": "2025.4.60",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "BatchExporter\\BatchExporter.csproj"
+              }
+            ],
+            "description": "NuGet package is incompatible",
+            "compatibility": "newVersionNeeded",
+            "recommendedVersion": "2022.1.80",
+            "upgrade": {
+              "newVersion": "2022.1.80"
+            }
+          }
+        ],
+        "assemblies": [],
+        "projectReferences": [],
+        "frameworkReferences": []
+      }
+    }
+  ]
+}

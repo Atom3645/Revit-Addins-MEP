@@ -1,58 +1,60 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <!--
+    One project, multiple Revit versions (2025+).
+    Build for a specific version:  dotnet build -c Release -p:RevitVersion=2027
+    Revit 2025/2026 = .NET 8, Revit 2027+ = .NET 10
+  -->
+
+  <!-- Default Revit version for F5 / C# Dev Kit builds -->
   <PropertyGroup>
-    <!-- Revit 2025+ requires .NET 8 -->
-    <TargetFramework>net8.0-windows</TargetFramework>
-    <LangVersion>latest</LangVersion>
+    <RevitVersion Condition="'$(RevitVersion)' == ''">2025</RevitVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework Condition="'$(RevitVersion)' &lt; '2027'">net8.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(RevitVersion)' &gt;= '2027'">net10.0-windows</TargetFramework>
+
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+
     <AssemblyName>BatchExporter</AssemblyName>
     <RootNamespace>BatchExporter</RootNamespace>
     <Version>1.0.0</Version>
-    <Authors>Your Company</Authors>
+    <Authors>9E Global Engineering</Authors>
     <Description>Professional batch export add-in for Autodesk Revit</Description>
-    <Copyright>Copyright © 2026</Copyright>
+    <Copyright>Copyright © 2026 9E Global Engineering</Copyright>
+
+    <DefineConstants>$(DefineConstants);REVIT$(RevitVersion)</DefineConstants>
+    <OutputPath>bin\$(Configuration)\R$(RevitVersion)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 
     <!-- Suppress assembly version conflicts with Revit -->
     <NoWarn>$(NoWarn);MSB3277</NoWarn>
-
-    <!-- Revit API paths - adjust for your Revit version -->
-    <RevitVersion>2025</RevitVersion>
-    <RevitApiPath>C:\Program Files\Autodesk\Revit $(RevitVersion)</RevitApiPath>
-
-    <!-- Ensure dependencies are copied to output -->
-    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Revit API References -->
-    <Reference Include="RevitAPI">
-      <HintPath>$(RevitApiPath)\RevitAPI.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="RevitAPIUI">
-      <HintPath>$(RevitApiPath)\RevitAPIUI.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="AdWindows">
-      <HintPath>$(RevitApiPath)\AdWindows.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UIFramework">
-      <HintPath>$(RevitApiPath)\UIFramework.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-
-    <!-- For IFC Export -->
-    <Reference Include="RevitAPIIFC" Condition="Exists('$(RevitApiPath)\RevitAPIIFC.dll')">
-      <HintPath>$(RevitApiPath)\RevitAPIIFC.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
+    <!-- Reference-only: Revit supplies these at runtime, never copy them to output -->
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI"    Version="$(RevitVersion).*" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI"  Version="$(RevitVersion).*" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIIFC" Version="$(RevitVersion).*" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Nice3point.Revit.Api.AdWindows"   Version="$(RevitVersion).*" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Nice3point.Revit.Api.UIFramework" Version="$(RevitVersion).*" ExcludeAssets="runtime" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(AssemblyName).addin" CopyToOutputDirectory="Never" />
   </ItemGroup>
 
   <ItemGroup>
@@ -61,14 +63,16 @@
     <Resource Include="Resources\**\*.ico" />
   </ItemGroup>
 
-  <!-- Post-build: Copy to Revit Addins folder -->
-  <Target Name="CopyToRevitAddins" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug'">
+  <!-- Debug builds auto-deploy to %AppData%\Autodesk\Revit\Addins\<version> -->
+  <Target Name="DeployToRevit" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug'">
     <PropertyGroup>
-      <AddinsFolder>$(AppData)\Autodesk\Revit\Addins\$(RevitVersion)</AddinsFolder>
+      <AddinDir>$(AppData)\Autodesk\Revit\Addins\$(RevitVersion)</AddinDir>
     </PropertyGroup>
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(AddinsFolder)" />
-    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(AddinsFolder)" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
-    <Copy SourceFiles="$(TargetDir)Newtonsoft.Json.dll" DestinationFolder="$(AddinsFolder)" />
+    <ItemGroup>
+      <BuildOutput Include="$(OutputPath)**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(BuildOutput)" DestinationFolder="$(AddinDir)\$(AssemblyName)\%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\$(AssemblyName).addin" DestinationFolder="$(AddinDir)" SkipUnchangedFiles="true" />
   </Target>
 
 </Project>

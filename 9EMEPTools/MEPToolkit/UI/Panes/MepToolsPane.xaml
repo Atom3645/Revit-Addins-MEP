@@ -1,0 +1,270 @@
+<UserControl x:Class="NineE.ModellingToolkit.UI.Panes.MepToolsPane"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Name="MepToolsPaneRoot"
+             d:DesignHeight="600" d:DesignWidth="280">
+
+    <UserControl.Resources>
+        <!-- Light Mode Colors (default) -->
+        <SolidColorBrush x:Key="PanelBackground" Color="#F5F5F5"/>
+        <SolidColorBrush x:Key="ButtonBackground" Color="#FAFAFA"/>
+        <SolidColorBrush x:Key="ButtonBorder" Color="#DDDDDD"/>
+        <SolidColorBrush x:Key="ButtonHover" Color="#D8D8D8"/>
+        <SolidColorBrush x:Key="ButtonPressed" Color="#C0C0C0"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#A71B2D"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#333333"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#666666"/>
+        <SolidColorBrush x:Key="SectionBorder" Color="#E0E0E0"/>
+        <SolidColorBrush x:Key="TipBackground" Color="#FFF8E1"/>
+        <SolidColorBrush x:Key="TipBorder" Color="#FFE082"/>
+        <SolidColorBrush x:Key="HoverText" Color="#2F4F4F"/> <!-- Dark slate gray / gunmetal for hover text -->
+
+        <!-- Button Style with custom template to prevent Windows default focus styling -->
+        <Style x:Key="ToolButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Background" Value="{DynamicResource ButtonBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorder}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource ButtonHover}"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource HoverText}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource ButtonPressed}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource HoverText}"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Section Header Style -->
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentColor}"/>
+            <Setter Property="Margin" Value="4,8,4,4"/>
+        </Style>
+
+        <!-- Expander Style -->
+        <Style x:Key="SectionExpanderStyle" TargetType="Expander">
+            <Setter Property="IsExpanded" Value="True"/>
+            <Setter Property="Margin" Value="0,2,0,0"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SectionBorder}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+
+        <!-- Shortcut Label Style -->
+        <Style x:Key="ShortcutStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="9"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+            <Setter Property="Margin" Value="4,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Icon Button Style (no hover highlight rectangle) -->
+        <Style x:Key="IconButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.7"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Border x:Name="MainBorder" Background="{DynamicResource PanelBackground}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="8">
+
+                <!-- Header with Dark Mode Icon Button -->
+                <Border Background="{DynamicResource AccentColor}" CornerRadius="4" Padding="12,8" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="9E MEP Modelling Suite" FontSize="14" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="Press Ctrl+Shift+P to toggle panel" FontSize="10" Foreground="#FFCCCC"/>
+                        </StackPanel>
+
+                        <!-- Dark Mode Icon Button (Sun/Moon) - no hover rectangle -->
+                        <Button Grid.Column="1" x:Name="btnDarkMode" Click="DarkMode_Click"
+                                Style="{StaticResource IconButtonStyle}"
+                                ToolTip="Toggle Dark/Light Mode" Padding="8,4">
+                            <TextBlock x:Name="txtDarkModeIcon" Text="☀️" FontSize="18" Foreground="White"/>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <!-- Modelling Section (Bloom only) -->
+                <Expander Style="{StaticResource SectionExpanderStyle}">
+                    <Expander.Header>
+                        <TextBlock Text="MODELLING" Style="{StaticResource SectionHeaderStyle}"/>
+                    </Expander.Header>
+                    <StackPanel Margin="0,4,0,6">
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="Bloom_Click" ToolTip="Extend from all connectors (Ctrl+Shift+B)">
+                            <Grid Width="220">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="●" Foreground="{DynamicResource AccentColor}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Bloom" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="Ctrl+Shift+B" Style="{StaticResource ShortcutStyle}" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+                </Expander>
+
+                <!-- Elbows Section -->
+                <Expander Style="{StaticResource SectionExpanderStyle}">
+                    <Expander.Header>
+                        <TextBlock Text="ELBOWS" Style="{StaticResource SectionHeaderStyle}"/>
+                    </Expander.Header>
+                    <StackPanel Margin="0,4,0,6">
+                        <UniformGrid Columns="2">
+                            <Button Style="{StaticResource ToolButtonStyle}" Click="ElbowUp_Click" ToolTip="Ctrl+Shift+U">
+                                <TextBlock><Run Foreground="{DynamicResource AccentColor}">↑</Run> Up</TextBlock>
+                            </Button>
+                            <Button Style="{StaticResource ToolButtonStyle}" Click="ElbowDown_Click" ToolTip="Ctrl+Shift+D">
+                                <TextBlock><Run Foreground="{DynamicResource AccentColor}">↓</Run> Down</TextBlock>
+                            </Button>
+                            <Button Style="{StaticResource ToolButtonStyle}" Click="ElbowUp45_Click" ToolTip="45° Up">
+                                <TextBlock><Run Foreground="{DynamicResource AccentColor}">↗</Run> 45° Up</TextBlock>
+                            </Button>
+                            <Button Style="{StaticResource ToolButtonStyle}" Click="ElbowDown45_Click" ToolTip="45° Down">
+                                <TextBlock><Run Foreground="{DynamicResource AccentColor}">↘</Run> 45° Dn</TextBlock>
+                            </Button>
+                            <Button Style="{StaticResource ToolButtonStyle}" Click="ElbowLeft_Click" ToolTip="Ctrl+Shift+L">
+                                <TextBlock><Run Foreground="{DynamicResource AccentColor}">←</Run> Left</TextBlock>
+                            </Button>
+                            <Button Style="{StaticResource ToolButtonStyle}" Click="ElbowRight_Click" ToolTip="Ctrl+Shift+R">
+                                <TextBlock><Run Foreground="{DynamicResource AccentColor}">→</Run> Right</TextBlock>
+                            </Button>
+                            <Button Style="{StaticResource ToolButtonStyle}" Click="RotateFitting_Click" ToolTip="Ctrl+Shift+T">
+                                <TextBlock><Run Foreground="{DynamicResource AccentColor}">⟳</Run> Rotate</TextBlock>
+                            </Button>
+                        </UniformGrid>
+                    </StackPanel>
+                </Expander>
+
+                <!-- Align Section (renamed from Connect) -->
+                <Expander Style="{StaticResource SectionExpanderStyle}">
+                    <Expander.Header>
+                        <TextBlock Text="ALIGN" Style="{StaticResource SectionHeaderStyle}"/>
+                    </Expander.Header>
+                    <StackPanel Margin="0,4,0,6">
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="Align3D_Click" ToolTip="Align in 3D (Ctrl+Shift+3)">
+                            <Grid Width="220">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="⊡" Foreground="{DynamicResource AccentColor}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Align 3D" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="Ctrl+Shift+3" Style="{StaticResource ShortcutStyle}" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </Button>
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="BranchAlign_Click" ToolTip="Align branch (Ctrl+Shift+G)">
+                            <Grid Width="220">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="⤢" Foreground="{DynamicResource AccentColor}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Branch Align" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="Ctrl+Shift+G" Style="{StaticResource ShortcutStyle}" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+                </Expander>
+
+                <!-- System Section -->
+                <Expander Style="{StaticResource SectionExpanderStyle}">
+                    <Expander.Header>
+                        <TextBlock Text="SYSTEM" Style="{StaticResource SectionHeaderStyle}"/>
+                    </Expander.Header>
+                    <StackPanel Margin="0,4,0,6">
+                        <UniformGrid Columns="2">
+                            <Button Style="{StaticResource ToolButtonStyle}" Click="Disconnect_Click" ToolTip="Disconnect elements">
+                                <TextBlock><Run Foreground="#888">⊗</Run> Disconnect</TextBlock>
+                            </Button>
+                            <Button Style="{StaticResource ToolButtonStyle}" Click="RemoveSystem_Click" ToolTip="Remove system from element">
+                                <TextBlock><Run Foreground="#C00">✕</Run> Remove System</TextBlock>
+                            </Button>
+                        </UniformGrid>
+                    </StackPanel>
+                </Expander>
+
+                <!-- Ceiling Section -->
+                <Expander Style="{StaticResource SectionExpanderStyle}">
+                    <Expander.Header>
+                        <TextBlock Text="CEILING" Style="{StaticResource SectionHeaderStyle}"/>
+                    </Expander.Header>
+                    <StackPanel Margin="0,4,0,6">
+                        <Button Style="{StaticResource ToolButtonStyle}" Click="CeilingAlign_Click" ToolTip="Align to ceiling (Ctrl+Shift+C)">
+                            <Grid Width="220">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="⬆" Foreground="{DynamicResource AccentColor}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Align to Ceiling" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="Ctrl+Shift+C" Style="{StaticResource ShortcutStyle}" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+                </Expander>
+
+                <!-- Footer -->
+                <Border Margin="0,8,0,0" Padding="8" Background="{DynamicResource TipBackground}"
+                        BorderBrush="{DynamicResource TipBorder}" BorderThickness="1" CornerRadius="4">
+                    <TextBlock TextWrapping="Wrap" FontSize="10" Foreground="#5D4037">
+                        <Run FontWeight="SemiBold">Tip:</Run> Use keyboard shortcuts for faster modeling.
+                    </TextBlock>
+                </Border>
+
+                <!-- Version -->
+                <TextBlock Text="9E Global Engineering · v1.0.0"
+                           HorizontalAlignment="Center" Margin="0,8,0,4"
+                           FontSize="9" Foreground="{DynamicResource TextSecondary}"/>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

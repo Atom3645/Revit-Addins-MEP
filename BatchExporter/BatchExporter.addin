@@ -2,10 +2,10 @@
 <RevitAddIns>
   <AddIn Type="Application">
     <Name>Batch Exporter</Name>
-    <Assembly>BatchExporter.dll</Assembly>
+    <Assembly>BatchExporter\BatchExporter.dll</Assembly>
     <AddInId>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</AddInId>
     <FullClassName>BatchExporter.App</FullClassName>
-    <VendorId>YourCompany</VendorId>
-    <VendorDescription>Professional Batch Export Add-in for Revit</VendorDescription>
+    <VendorId>9EGLOBAL</VendorId>
+    <VendorDescription>9E Global Engineering</VendorDescription>
   </AddIn>
 </RevitAddIns>

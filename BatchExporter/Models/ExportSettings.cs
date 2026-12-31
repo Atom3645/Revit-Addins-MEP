@@ -162,34 +162,135 @@ namespace BatchExporter.Models
 
     public class NwcSettings
     {
-        public bool ExportParts { get; set; } = false;
-        public bool ExportRoomGeometry { get; set; } = false;
-        public bool ExportRoomAsAttribute { get; set; } = true;
-        public bool ExportLinks { get; set; } = false;
+        // Export Scope
+        public NwcExportScope ExportScope { get; set; } = NwcExportScope.EntireProject;
+        public NwcCoordinates Coordinates { get; set; } = NwcCoordinates.Shared;
+        public double FacetingFactor { get; set; } = 1.0;
+
+        // Convert Options
+        public bool ConvertLinks { get; set; } = false;
+        public bool ConvertLinkedCAD { get; set; } = false;
+        public bool ConvertParts { get; set; } = false;
+        public bool ConvertRoomGeometry { get; set; } = false;
+        public bool ConvertRoomAsAttribute { get; set; } = true;
+
+        // Element Properties
         public bool ExportElementIds { get; set; } = true;
         public bool ExportUrls { get; set; } = false;
+        public bool ConvertElementProperties { get; set; } = true;
+
+        // Options
         public bool DivideFileIntoLevels { get; set; } = false;
-        public double FacetingFactor { get; set; } = 1.0;
-        public NwcCoordinates Coordinates { get; set; } = NwcCoordinates.Shared;
+        public bool ExportRooms { get; set; } = true;
+        public bool FindMissingMaterials { get; set; } = false;
+
+        // View Geometry
+        public bool UseViewGeometry { get; set; } = false;
+        public bool ExportScopeBoxes { get; set; } = false;
+        public bool ExportRefPlanes { get; set; } = false;
+    }
+
+    public enum NwcExportScope
+    {
+        EntireProject,
+        CurrentView,
+        Selection
     }
 
     public enum NwcCoordinates
     {
         Shared,
-        Project
+        Internal
     }
 
     public class IfcSettings
     {
-        public string IfcVersion { get; set; } = "IFC4"; // IFC2x3, IFC4, IFC4RV
+        // Version & File Type
+        public IfcVersion Version { get; set; } = IfcVersion.IFC4ReferenceView;
+        public IfcFileType FileType { get; set; } = IfcFileType.IFC;
+
+        // Phase & Space Boundaries
+        public IfcPhaseExport PhaseToExport { get; set; } = IfcPhaseExport.VisibleInView;
+        public IfcSpaceBoundaryLevel SpaceBoundaries { get; set; } = IfcSpaceBoundaryLevel.None;
+
+        // General Options
+        public bool SplitWallsColumnsByLevel { get; set; } = true;
+        public bool IncludeSteelElements { get; set; } = true;
         public bool ExportBaseQuantities { get; set; } = true;
         public bool ExportBoundingBox { get; set; } = false;
-        public bool Export2DElements { get; set; } = false;
-        public bool ExportLinkedFiles { get; set; } = false;
+        public bool Export2DPlanViewElements { get; set; } = false;
+        public bool ExportLinkedFilesAsSeparate { get; set; } = false;
+        public bool ExportOnlyVisibleElements { get; set; } = true;
+        public bool ExportRoomsIn3DViews { get; set; } = false;
+        public bool ExportPartsAsBuildingElements { get; set; } = false;
+        public bool ExportSolidModels { get; set; } = false;
         public bool UseActiveViewGeometry { get; set; } = false;
-        public bool ExportRoomsInView { get; set; } = false;
-        public string SitePlacement { get; set; } = "SharedCoordinates"; // SharedCoordinates, SiteTransform
-        public bool IncludeSpaces { get; set; } = true;
+        public bool UseFamilyTypeNameForIfcType { get; set; } = true;
+        public bool UseRevitNameAsEntityName { get; set; } = true;
+
+        // Coordinates
+        public IfcCoordinateBase CoordinateBase { get; set; } = IfcCoordinateBase.SharedCoordinates;
+        public bool IncludeSiteElevation { get; set; } = true;
+
+        // Property Sets
+        public bool ExportIFCCommonPropertySets { get; set; } = true;
+        public bool ExportRevitPropertySets { get; set; } = true;
+        public bool ExportSchedulesAsPsets { get; set; } = false;
+        public bool ExportUserDefinedPsets { get; set; } = false;
+        public bool ExportParameterMappingTable { get; set; } = false;
+
+        // Level of Detail
+        public IfcLevelOfDetail LevelOfDetail { get; set; } = IfcLevelOfDetail.Medium;
+    }
+
+    public enum IfcVersion
+    {
+        IFC2x2,
+        IFC2x3CoordinationView,
+        IFC2x3CoordinationView2,
+        IFC2x3GSAConceptDesign,
+        IFC2x3BasicFMHandover,
+        IFC4ReferenceView,
+        IFC4DesignTransferView
+    }
+
+    public enum IfcFileType
+    {
+        IFC,
+        IFCXML,
+        ZippedIFC,
+        ZippedIFCXML
+    }
+
+    public enum IfcPhaseExport
+    {
+        VisibleInView,
+        NewConstruction,
+        Existing,
+        Demolished
+    }
+
+    public enum IfcSpaceBoundaryLevel
+    {
+        None,
+        FirstLevel,
+        SecondLevel
+    }
+
+    public enum IfcCoordinateBase
+    {
+        SharedCoordinates,
+        SurveyPoint,
+        ProjectBasePoint,
+        InternalOrigin
+    }
+
+    public enum IfcLevelOfDetail
+    {
+        ExtraLow,
+        Low,
+        Medium,
+        High
     }
 
     public class ImageSettings

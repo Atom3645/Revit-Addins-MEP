@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Pipe Annotator</Name>
+    <Assembly>PipeAnnotator\PipeAnnotator.dll</Assembly>
+    <FullClassName>PipeAnnotator.App</FullClassName>
+    <AddInId>8F3A2B1C-4D5E-6F7A-8B9C-0D1E2F3A4B5C</AddInId>
+    <VendorId>9E_Global</VendorId>
+    <VendorDescription>9E Global Engineering Consultants</VendorDescription>
+  </AddIn>
+</RevitAddIns>

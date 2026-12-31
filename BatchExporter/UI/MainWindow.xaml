@@ -543,31 +543,98 @@
                                 </TabItem>
 
                                 <TabItem x:Name="DwgSettingsTab" Header="DWG Settings">
-                                    <StackPanel Margin="10">
-                                        <TextBlock Text="DWG Export Settings" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,15"/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                            <TextBlock Text="AutoCAD Version:" VerticalAlignment="Center" Width="120"/>
-                                            <ComboBox x:Name="DwgVersion" Width="180" Padding="6">
-                                                <ComboBoxItem Content="AutoCAD 2007"/>
-                                                <ComboBoxItem Content="AutoCAD 2010"/>
-                                                <ComboBoxItem Content="AutoCAD 2013"/>
-                                                <ComboBoxItem Content="AutoCAD 2018" IsSelected="True"/>
-                                            </ComboBox>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                                            <TextBlock Text="Units:" VerticalAlignment="Center" Width="120"/>
-                                            <ComboBox x:Name="DwgUnits" Width="180" Padding="6">
-                                                <ComboBoxItem Content="Millimeter" IsSelected="True"/>
-                                                <ComboBoxItem Content="Centimeter"/>
-                                                <ComboBoxItem Content="Meter"/>
-                                                <ComboBoxItem Content="Inch"/>
-                                                <ComboBoxItem Content="Foot"/>
-                                            </ComboBox>
-                                        </StackPanel>
-                                        <CheckBox x:Name="DwgExportXrefs" Content="Export views on sheets as external references" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="DwgBindImages" Content="Bind Images as OLE in DWG File" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="DwgCleanPcp" Content="Clean .pcp files after export" Margin="0,0,0,6"/>
-                                    </StackPanel>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Column 1: File Format -->
+                                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                                <TextBlock Text="File Format" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="File Type:" VerticalAlignment="Center" Width="90"/>
+                                                    <ComboBox x:Name="DwgFileType" Width="130" Padding="6">
+                                                        <ComboBoxItem Content="DWG" IsSelected="True"/>
+                                                        <ComboBoxItem Content="DXF"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="Version:" VerticalAlignment="Center" Width="90"/>
+                                                    <ComboBox x:Name="DwgVersion" Width="130" Padding="6">
+                                                        <ComboBoxItem Content="AutoCAD 2007"/>
+                                                        <ComboBoxItem Content="AutoCAD 2010"/>
+                                                        <ComboBoxItem Content="AutoCAD 2013"/>
+                                                        <ComboBoxItem Content="AutoCAD 2018" IsSelected="True"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+
+                                                <TextBlock Text="Layers and Properties" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,15,0,10"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="Layer Settings:" VerticalAlignment="Center" Width="90"/>
+                                                    <ComboBox x:Name="DwgLayerSettings" Width="130" Padding="6">
+                                                        <ComboBoxItem Content="AIA" IsSelected="True"/>
+                                                        <ComboBoxItem Content="BS1192"/>
+                                                        <ComboBoxItem Content="CP83"/>
+                                                        <ComboBoxItem Content="ISO13567"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="Colors:" VerticalAlignment="Center" Width="90"/>
+                                                    <ComboBox x:Name="DwgColors" Width="130" Padding="6">
+                                                        <ComboBoxItem Content="Index colors" IsSelected="True"/>
+                                                        <ComboBoxItem Content="True colors"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <!-- Column 2: Units and Coordinates -->
+                                            <StackPanel Grid.Column="1" Margin="0,0,20,0">
+                                                <TextBlock Text="Units and Coordinates" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="Export Units:" VerticalAlignment="Center" Width="100"/>
+                                                    <ComboBox x:Name="DwgUnits" Width="120" Padding="6">
+                                                        <ComboBoxItem Content="Millimeter" IsSelected="True"/>
+                                                        <ComboBoxItem Content="Centimeter"/>
+                                                        <ComboBoxItem Content="Meter"/>
+                                                        <ComboBoxItem Content="Inch"/>
+                                                        <ComboBoxItem Content="Foot"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="Coordinates:" VerticalAlignment="Center" Width="100"/>
+                                                    <ComboBox x:Name="DwgCoordinates" Width="120" Padding="6">
+                                                        <ComboBoxItem Content="Shared" IsSelected="True"/>
+                                                        <ComboBoxItem Content="Project Internal"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+
+                                                <TextBlock Text="Solids" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,15,0,10"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="Export As:" VerticalAlignment="Center" Width="100"/>
+                                                    <ComboBox x:Name="DwgSolids" Width="120" Padding="6">
+                                                        <ComboBoxItem Content="ACIS solids" IsSelected="True"/>
+                                                        <ComboBoxItem Content="Polymesh"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <!-- Column 3: Options -->
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="Options" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <CheckBox x:Name="DwgExportXrefs" Content="Export views on sheets as Xrefs" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="DwgMergeViews" Content="Merge views into single file" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="DwgBindImages" Content="Bind linked images" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="DwgHideRefPlanes" Content="Hide reference planes" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="DwgHideScopeBox" Content="Hide scope boxes" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="DwgHideUnrefTags" Content="Hide unreferenced view tags" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="DwgMarkNonPlot" Content="Mark non-plot layers" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="DwgCleanPcp" Content="Clean .pcp files after export" IsChecked="True" Margin="0,0,0,6"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </ScrollViewer>
                                 </TabItem>
 
                                 <TabItem x:Name="DgnSettingsTab" Header="DGN">
@@ -586,84 +653,228 @@
                                 </TabItem>
 
                                 <TabItem x:Name="DwfSettingsTab" Header="DWF">
-                                    <StackPanel Margin="10">
-                                        <TextBlock Text="DWF/DWFx Export Settings" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,15"/>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
 
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                            <TextBlock Text="Format:" VerticalAlignment="Center" Width="100"/>
-                                            <RadioButton x:Name="DwfFormatDwf" Content="DWF" IsChecked="True" Margin="0,0,15,0"/>
-                                            <RadioButton x:Name="DwfFormatDwfx" Content="DWFx (Recommended)"/>
-                                        </StackPanel>
+                                            <!-- Column 1: Format -->
+                                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                                <TextBlock Text="File Format" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <RadioButton x:Name="DwfFormatDwf" Content="DWF (2D)" Margin="0,0,0,6"/>
+                                                <RadioButton x:Name="DwfFormatDwfx" Content="DWFx (XPS compatible)" IsChecked="True" Margin="0,0,0,15"/>
 
-                                        <CheckBox x:Name="DwfExportObjectData" Content="Export object data" IsChecked="True" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="DwfExportAreas" Content="Export rooms and areas" IsChecked="True" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="DwfMergeViews" Content="Merge views into single file" Margin="0,0,0,10"/>
+                                                <TextBlock Text="Print Setup" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="Paper Size:" VerticalAlignment="Center" Width="90"/>
+                                                    <ComboBox x:Name="DwfPaperSize" Width="120" Padding="6">
+                                                        <ComboBoxItem Content="Use Sheet Size" IsSelected="True"/>
+                                                        <ComboBoxItem Content="A0"/>
+                                                        <ComboBoxItem Content="A1"/>
+                                                        <ComboBoxItem Content="A2"/>
+                                                        <ComboBoxItem Content="A3"/>
+                                                        <ComboBoxItem Content="A4"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                            </StackPanel>
 
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                            <TextBlock Text="Image Format:" VerticalAlignment="Center" Width="100"/>
-                                            <ComboBox x:Name="DwfImageFormat" Width="150" Padding="6">
-                                                <ComboBoxItem Content="Lossless" IsSelected="True"/>
-                                                <ComboBoxItem Content="Lossy"/>
-                                            </ComboBox>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="Image Quality:" VerticalAlignment="Center" Width="100"/>
-                                            <ComboBox x:Name="DwfImageQuality" Width="150" Padding="6">
-                                                <ComboBoxItem Content="Low"/>
-                                                <ComboBoxItem Content="Medium"/>
-                                                <ComboBoxItem Content="High" IsSelected="True"/>
-                                            </ComboBox>
-                                        </StackPanel>
-                                    </StackPanel>
+                                            <!-- Column 2: Graphics -->
+                                            <StackPanel Grid.Column="1" Margin="0,0,20,0">
+                                                <TextBlock Text="Graphics" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="Image Format:" VerticalAlignment="Center" Width="100"/>
+                                                    <ComboBox x:Name="DwfImageFormat" Width="110" Padding="6">
+                                                        <ComboBoxItem Content="Lossless" IsSelected="True"/>
+                                                        <ComboBoxItem Content="Lossy"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="Image Quality:" VerticalAlignment="Center" Width="100"/>
+                                                    <ComboBox x:Name="DwfImageQuality" Width="110" Padding="6">
+                                                        <ComboBoxItem Content="Low"/>
+                                                        <ComboBoxItem Content="Medium"/>
+                                                        <ComboBoxItem Content="High" IsSelected="True"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <!-- Column 3: Options -->
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="Options" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <CheckBox x:Name="DwfExportObjectData" Content="Export object data" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="DwfExportAreas" Content="Export rooms and areas" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="DwfMergeViews" Content="Merge views into single file" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="DwfCropBoxVisible" Content="Show crop boundaries" Margin="0,0,0,6"/>
+
+                                                <TextBlock Text="Appearance" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,15,0,10"/>
+                                                <CheckBox x:Name="DwfHideScopeBox" Content="Hide scope boxes" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="DwfHideRefPlanes" Content="Hide reference planes" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="DwfHideUnrefTags" Content="Hide unreferenced view tags" IsChecked="True" Margin="0,0,0,6"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </ScrollViewer>
                                 </TabItem>
 
                                 <TabItem x:Name="NwcSettingsTab" Header="NWC">
-                                    <StackPanel Margin="10">
-                                        <TextBlock Text="Navisworks Cache Export" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,15"/>
-                                        <CheckBox x:Name="NwcExportParts" Content="Export parts" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="NwcExportRoomGeometry" Content="Export room geometry" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="NwcExportRoomAttr" Content="Export room as attribute" IsChecked="True" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="NwcExportLinks" Content="Export linked files" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="NwcExportElementIds" Content="Export element IDs" IsChecked="True" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="NwcDivideByLevels" Content="Divide file into levels" Margin="0,0,0,15"/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                            <TextBlock Text="Coordinates:" VerticalAlignment="Center" Width="100"/>
-                                            <ComboBox x:Name="NwcCoords" Width="150" Padding="6">
-                                                <ComboBoxItem Content="Shared" IsSelected="True"/>
-                                                <ComboBoxItem Content="Project Internal"/>
-                                            </ComboBox>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="Faceting:" VerticalAlignment="Center" Width="100"/>
-                                            <Slider x:Name="NwcFaceting" Width="150" Minimum="0.1" Maximum="2.0" Value="1.0"/>
-                                            <TextBlock Text="{Binding ElementName=NwcFaceting, Path=Value, StringFormat={}{0:F1}}" VerticalAlignment="Center" Margin="10,0,0,0"/>
-                                        </StackPanel>
-                                    </StackPanel>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Column 1: Export Scope -->
+                                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                                <TextBlock Text="Export Scope" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <RadioButton x:Name="NwcScopeEntireProject" Content="Entire Project" IsChecked="True" Margin="0,0,0,6"/>
+                                                <RadioButton x:Name="NwcScopeCurrentView" Content="Current View" Margin="0,0,0,6"/>
+                                                <RadioButton x:Name="NwcScopeSelection" Content="Selection" Margin="0,0,0,15"/>
+
+                                                <TextBlock Text="Coordinates" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <RadioButton x:Name="NwcCoordsShared" Content="Shared Coordinates" IsChecked="True" Margin="0,0,0,6"/>
+                                                <RadioButton x:Name="NwcCoordsInternal" Content="Project Internal" Margin="0,0,0,15"/>
+
+                                                <TextBlock Text="Faceting Factor" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Slider x:Name="NwcFaceting" Width="130" Minimum="0.1" Maximum="2.0" Value="1.0" TickFrequency="0.1"/>
+                                                    <TextBlock Text="{Binding ElementName=NwcFaceting, Path=Value, StringFormat={}{0:F1}}" VerticalAlignment="Center" Margin="10,0,0,0" FontWeight="SemiBold"/>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <!-- Column 2: Convert -->
+                                            <StackPanel Grid.Column="1" Margin="0,0,20,0">
+                                                <TextBlock Text="Convert" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <CheckBox x:Name="NwcConvertLinks" Content="Convert linked files" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="NwcConvertLinkedCAD" Content="Convert linked CAD formats" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="NwcConvertParts" Content="Convert construction parts" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="NwcConvertRoomGeometry" Content="Convert room geometry" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="NwcConvertRoomAttr" Content="Convert room as attribute" IsChecked="True" Margin="0,0,0,15"/>
+
+                                                <TextBlock Text="Element Properties" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <CheckBox x:Name="NwcExportElementIds" Content="Export element IDs" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="NwcExportUrls" Content="Export URLs" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="NwcExportProperties" Content="Convert element properties" IsChecked="True" Margin="0,0,0,6"/>
+                                            </StackPanel>
+
+                                            <!-- Column 3: Options -->
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="Options" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <CheckBox x:Name="NwcDivideByLevels" Content="Divide file into levels" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="NwcExportRooms" Content="Export rooms" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="NwcFindMissing" Content="Find missing materials" Margin="0,0,0,15"/>
+
+                                                <TextBlock Text="View Geometry" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <CheckBox x:Name="NwcUseViewGeometry" Content="Use active view geometry" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="NwcExportScopeBox" Content="Export scope boxes" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="NwcExportRefPlanes" Content="Export reference planes" Margin="0,0,0,6"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </ScrollViewer>
                                 </TabItem>
 
                                 <TabItem x:Name="IfcSettingsTab" Header="IFC">
-                                    <StackPanel Margin="10">
-                                        <TextBlock Text="IFC Export Settings" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,15"/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                            <TextBlock Text="IFC Version:" VerticalAlignment="Center" Width="120"/>
-                                            <ComboBox x:Name="IfcVersion" Width="150" Padding="6">
-                                                <ComboBoxItem Content="IFC 2x3"/>
-                                                <ComboBoxItem Content="IFC 4" IsSelected="True"/>
-                                                <ComboBoxItem Content="IFC 4 Reference View"/>
-                                            </ComboBox>
-                                        </StackPanel>
-                                        <CheckBox x:Name="IfcBaseQuantities" Content="Export base quantities" IsChecked="True" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="IfcIncludeSpaces" Content="Include spaces" IsChecked="True" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="IfcLinkedFiles" Content="Export linked files" Margin="0,0,0,6"/>
-                                        <CheckBox x:Name="Ifc2DElements" Content="Export 2D elements" Margin="0,0,0,10"/>
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="Site Placement:" VerticalAlignment="Center" Width="120"/>
-                                            <ComboBox x:Name="IfcSitePlacement" Width="180" Padding="6">
-                                                <ComboBoxItem Content="Shared Coordinates" IsSelected="True"/>
-                                                <ComboBoxItem Content="Site Transform"/>
-                                            </ComboBox>
-                                        </StackPanel>
-                                    </StackPanel>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Column 1: File Type & Version -->
+                                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                                <TextBlock Text="IFC Version" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="Version:" VerticalAlignment="Center" Width="90"/>
+                                                    <ComboBox x:Name="IfcVersion" Width="140" Padding="6">
+                                                        <ComboBoxItem Content="IFC 2x2"/>
+                                                        <ComboBoxItem Content="IFC 2x3 Coordination View"/>
+                                                        <ComboBoxItem Content="IFC 2x3 Coordination View 2.0"/>
+                                                        <ComboBoxItem Content="IFC 2x3 GSA Concept Design BIM"/>
+                                                        <ComboBoxItem Content="IFC 2x3 Basic FM Handover View"/>
+                                                        <ComboBoxItem Content="IFC 4 Reference View" IsSelected="True"/>
+                                                        <ComboBoxItem Content="IFC 4 Design Transfer View"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="File Type:" VerticalAlignment="Center" Width="90"/>
+                                                    <ComboBox x:Name="IfcFileType" Width="140" Padding="6">
+                                                        <ComboBoxItem Content="IFC" IsSelected="True"/>
+                                                        <ComboBoxItem Content="IFC XML"/>
+                                                        <ComboBoxItem Content="Zipped IFC"/>
+                                                        <ComboBoxItem Content="Zipped IFC XML"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+
+                                                <TextBlock Text="Phase to Export" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,15,0,10"/>
+                                                <ComboBox x:Name="IfcPhaseToExport" Width="230" Padding="6">
+                                                    <ComboBoxItem Content="Export elements visible in view" IsSelected="True"/>
+                                                    <ComboBoxItem Content="New Construction"/>
+                                                    <ComboBoxItem Content="Existing"/>
+                                                    <ComboBoxItem Content="Demolished"/>
+                                                </ComboBox>
+
+                                                <TextBlock Text="Space Boundaries" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,15,0,10"/>
+                                                <ComboBox x:Name="IfcSpaceBoundaries" Width="230" Padding="6">
+                                                    <ComboBoxItem Content="None" IsSelected="True"/>
+                                                    <ComboBoxItem Content="1st Level"/>
+                                                    <ComboBoxItem Content="2nd Level"/>
+                                                </ComboBox>
+                                            </StackPanel>
+
+                                            <!-- Column 2: General Options -->
+                                            <StackPanel Grid.Column="1" Margin="0,0,20,0">
+                                                <TextBlock Text="General Options" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <CheckBox x:Name="IfcSplitWallsColumns" Content="Split walls, columns, ducts by level" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcIncludeSteelElements" Content="Include steel elements" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcExportBaseQuantities" Content="Export base quantities" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcExportBoundingBox" Content="Export bounding box" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcExport2DPlanViewElements" Content="Export 2D plan view elements" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcExportLinkedFiles" Content="Export linked files as separate IFCs" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcExportOnlyVisibleElements" Content="Export only elements visible in view" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcExportRoomsInView" Content="Export rooms in 3D views" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcExportPartsAsBuildingElements" Content="Export parts as building elements" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcExportSolidModelRep" Content="Export solid models when possible" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcUseActiveViewGeometry" Content="Use active view geometry" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcUseFamilyTypeNameForIfcType" Content="Use family/type name for IfcType" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcUseVisibleRevitNameAsEntityName" Content="Use Revit name as entity name" IsChecked="True" Margin="0,0,0,6"/>
+                                            </StackPanel>
+
+                                            <!-- Column 3: Coordinates & Property Sets -->
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="Coordinate Base" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <RadioButton x:Name="IfcCoordsShared" Content="Shared Coordinates" IsChecked="True" Margin="0,0,0,6"/>
+                                                <RadioButton x:Name="IfcCoordsSurveyPoint" Content="Survey Point" Margin="0,0,0,6"/>
+                                                <RadioButton x:Name="IfcCoordsProjectBase" Content="Project Base Point" Margin="0,0,0,6"/>
+                                                <RadioButton x:Name="IfcCoordsInternal" Content="Internal Origin" Margin="0,0,0,15"/>
+
+                                                <TextBlock Text="Project Address" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <CheckBox x:Name="IfcIncludeSiteElevation" Content="Include site elevation in address" IsChecked="True" Margin="0,0,0,15"/>
+
+                                                <TextBlock Text="Property Sets" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,0,0,10"/>
+                                                <CheckBox x:Name="IfcExportIFCCommonPropertySets" Content="Export IFC common property sets" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcExportRevitPropertySets" Content="Export Revit property sets" IsChecked="True" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcExportSchedulesAsPsets" Content="Export schedules as property sets" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcExportUserDefinedPsets" Content="Export user-defined property sets" Margin="0,0,0,6"/>
+                                                <CheckBox x:Name="IfcExportParameterMappingTable" Content="Export parameter mapping table" Margin="0,0,0,6"/>
+
+                                                <TextBlock Text="Level of Detail" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryColor}" Margin="0,15,0,10"/>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="LOD:" VerticalAlignment="Center" Width="40"/>
+                                                    <ComboBox x:Name="IfcLevelOfDetail" Width="100" Padding="6">
+                                                        <ComboBoxItem Content="Extra Low"/>
+                                                        <ComboBoxItem Content="Low"/>
+                                                        <ComboBoxItem Content="Medium" IsSelected="True"/>
+                                                        <ComboBoxItem Content="High"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </ScrollViewer>
                                 </TabItem>
 
                                 <TabItem x:Name="ImgSettingsTab" Header="Image">

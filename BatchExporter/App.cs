@@ -91,6 +91,28 @@ namespace BatchExporter
             if (settingsLargeImage != null) settingsButtonData.LargeImage = settingsLargeImage;
 
             panel.AddItem(settingsButtonData);
+
+            // Create ACC Tracker panel
+            RibbonPanel trackerPanel = application.CreateRibbonPanel(tabName, "ACC Tracker");
+
+            // Add tracker button
+            PushButtonData trackerButtonData = new PushButtonData(
+                "AccTracker",
+                "ACC-Excel\nTracker",
+                AssemblyPath,
+                "BatchExporter.AccTracker.Commands.TrackerCommand")
+            {
+                ToolTip = "Bidirectional sync between Revit, Excel, and ACC",
+                LongDescription = "Export Revit element data to Excel for tracking, " +
+                                  "import changes back to Revit, and sync issues to Autodesk Construction Cloud."
+            };
+
+            var trackerLargeImage = LoadImageFromFile(Path.Combine(iconsFolder, "tracker_32.png"));
+            var trackerSmallImage = LoadImageFromFile(Path.Combine(iconsFolder, "tracker_16.png"));
+            if (trackerLargeImage != null) trackerButtonData.LargeImage = trackerLargeImage;
+            if (trackerSmallImage != null) trackerButtonData.Image = trackerSmallImage;
+
+            trackerPanel.AddItem(trackerButtonData);
         }
 
         private BitmapImage LoadImageFromFile(string filePath)

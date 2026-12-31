@@ -1,0 +1,122 @@
+<Window x:Class="PipeAnnotator.UI.WaterSupplyTagDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tag Water Supply Pipes (with Leaders)"
+        Width="580" Height="720"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F5F5F5">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Active View -->
+        <TextBlock Grid.Row="0" x:Name="ActiveViewText" Margin="0,0,0,15" FontStyle="Italic"/>
+
+        <!-- Tag Type Selection -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBlock Text="1. Pipe Tag Family : Type" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <ComboBox x:Name="TagTypeComboBox" Height="28" VerticalContentAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Leader Style -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,12">
+            <TextBlock Text="2. Leader Style" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBlock Text="90° leaders for horizontal pipes, straight for vertical pipes"
+                       Foreground="Gray" FontSize="11"/>
+        </StackPanel>
+
+        <!-- Minimum Length -->
+        <Grid Grid.Row="3" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="3. Min pipe length (mm)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="MinLengthTextBox" Text="300" Width="100" HorizontalAlignment="Left" Height="24"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="4. Leader length (mm)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="LeaderLengthTextBox" Text="750" Width="100" HorizontalAlignment="Left" Height="24"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Max Leader & Stack -->
+        <Grid Grid.Row="4" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="5. Max leader length (mm)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="MaxLeaderTextBox" Text="1000" Width="100" HorizontalAlignment="Left" Height="24"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="6. Max tags per column" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="MaxStackTextBox" Text="6" Width="100" HorizontalAlignment="Left" Height="24"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Gap & Cluster -->
+        <Grid Grid.Row="5" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="7. Stack gap (mm)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="StackGapTextBox" Text="100" Width="100" HorizontalAlignment="Left" Height="24"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="8. Cluster radius (mm)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="ClusterRadiusTextBox" Text="3500" Width="100" HorizontalAlignment="Left" Height="24"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Keywords -->
+        <StackPanel Grid.Row="6" Margin="0,0,0,12">
+            <TextBlock Text="9. Water supply keywords (comma separated)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox x:Name="KeywordsTextBox" Height="24"
+                     Text="domestic, dcw, dhw, cold water, hot water, potable, water supply"/>
+        </StackPanel>
+
+        <!-- Exclude Keywords -->
+        <StackPanel Grid.Row="7" Margin="0,0,0,12">
+            <TextBlock Text="10. Exclude keywords" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox x:Name="ExcludeKeywordsTextBox" Height="24"
+                     Text="fire, sprinkler, sanitary, drain, vent, chilled, hydronic, heating, storm, waste"/>
+        </StackPanel>
+
+        <!-- Info Text -->
+        <Border Grid.Row="8" Background="#E8F4FD" CornerRadius="4" Padding="10" Margin="0,0,0,15">
+            <TextBlock TextWrapping="Wrap" FontSize="11">
+                <Run FontWeight="SemiBold">How it works:</Run><LineBreak/>
+                • Pipes within the cluster radius are tagged together in aligned columns<LineBreak/>
+                • Parallel pipes are automatically grouped<LineBreak/>
+                • Tags are positioned to avoid clashes with other elements<LineBreak/>
+                • 90° leaders for horizontal pipes, straight leaders for vertical pipes
+            </TextBlock>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="11" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Place Tags" Width="100" Height="32" Margin="0,0,10,0"
+                    Click="PlaceTags_Click" IsDefault="True"
+                    Background="#0078D4" Foreground="White" FontWeight="SemiBold"/>
+            <Button Content="Cancel" Width="80" Height="32" Click="Cancel_Click" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

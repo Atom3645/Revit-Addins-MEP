@@ -6,7 +6,7 @@ using BatchExporter.Models;
 namespace BatchExporter.Exporters
 {
     /// <summary>
-    /// NWC (Navisworks Cache) export
+    /// NWC (Navisworks Cache) export - ProSheets-style settings
     /// </summary>
     public class NwcExporter : BaseExporter
     {
@@ -19,21 +19,32 @@ namespace BatchExporter.Exporters
 
             var options = new NavisworksExportOptions
             {
-                ExportScope = NavisworksExportScope.View,
-                ViewId = view.Id,
-                ExportParts = nwcSettings.ExportParts,
-                ExportRoomGeometry = nwcSettings.ExportRoomGeometry,
-                ExportRoomAsAttribute = nwcSettings.ExportRoomAsAttribute,
-                ExportLinks = nwcSettings.ExportLinks,
-                ExportElementIds = nwcSettings.ExportElementIds,
-                ExportUrls = nwcSettings.ExportUrls,
-                DivideFileIntoLevels = nwcSettings.DivideFileIntoLevels,
-                FacetingFactor = nwcSettings.FacetingFactor,
+                // Export Scope
+                ExportScope = MapExportScope(nwcSettings.ExportScope),
+                ViewId = nwcSettings.ExportScope == NwcExportScope.CurrentView ? view.Id : ElementId.InvalidElementId,
+
+                // Coordinates
                 Coordinates = nwcSettings.Coordinates == NwcCoordinates.Shared
                     ? NavisworksCoordinates.Shared
                     : NavisworksCoordinates.Internal,
-                ConvertElementProperties = true,
-                FindMissingMaterials = true
+
+                // Faceting
+                FacetingFactor = nwcSettings.FacetingFactor,
+
+                // Convert Options
+                ExportLinks = nwcSettings.ConvertLinks,
+                ExportParts = nwcSettings.ConvertParts,
+                ExportRoomGeometry = nwcSettings.ConvertRoomGeometry,
+                ExportRoomAsAttribute = nwcSettings.ConvertRoomAsAttribute,
+
+                // Element Properties
+                ExportElementIds = nwcSettings.ExportElementIds,
+                ExportUrls = nwcSettings.ExportUrls,
+                ConvertElementProperties = nwcSettings.ConvertElementProperties,
+
+                // Options
+                DivideFileIntoLevels = nwcSettings.DivideFileIntoLevels,
+                FindMissingMaterials = nwcSettings.FindMissingMaterials
             };
 
             var directory = Path.GetDirectoryName(outputPath);
@@ -41,6 +52,21 @@ namespace BatchExporter.Exporters
 
             // NavisworksExportOptions exports to folder with filename
             doc.Export(directory, fileName, options);
+        }
+
+        private NavisworksExportScope MapExportScope(NwcExportScope scope)
+        {
+            switch (scope)
+            {
+                case NwcExportScope.EntireProject:
+                    return NavisworksExportScope.Model;
+                case NwcExportScope.CurrentView:
+                    return NavisworksExportScope.View;
+                case NwcExportScope.Selection:
+                    return NavisworksExportScope.SelectedElements;
+                default:
+                    return NavisworksExportScope.Model;
+            }
         }
 
         public override IEnumerable<ExportResult> ExportBatch(Document doc, IEnumerable<View> views,

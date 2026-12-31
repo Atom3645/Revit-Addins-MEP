@@ -1,0 +1,96 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build-2025",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/BatchExporter/BatchExporter.csproj",
+        "-c", "Debug",
+        "-p:RevitVersion=2025"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "build-2026",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/BatchExporter/BatchExporter.csproj",
+        "-c", "Debug",
+        "-p:RevitVersion=2026"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "build-2027",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/BatchExporter/BatchExporter.csproj",
+        "-c", "Debug",
+        "-p:RevitVersion=2027"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "build-release-2025",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/BatchExporter/BatchExporter.csproj",
+        "-c", "Release",
+        "-p:RevitVersion=2025"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "build-release-2026",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/BatchExporter/BatchExporter.csproj",
+        "-c", "Release",
+        "-p:RevitVersion=2026"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "build-release-2027",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/BatchExporter/BatchExporter.csproj",
+        "-c", "Release",
+        "-p:RevitVersion=2027"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "clean",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "clean",
+        "${workspaceFolder}/BatchExporter/BatchExporter.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

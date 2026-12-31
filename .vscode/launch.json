@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Revit 2025",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "C:\\Program Files\\Autodesk\\Revit 2025\\Revit.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
+      "preLaunchTask": "build-2025",
+      "console": "internalConsole"
+    },
+    {
+      "name": "Revit 2026",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "C:\\Program Files\\Autodesk\\Revit 2026\\Revit.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
+      "preLaunchTask": "build-2026",
+      "console": "internalConsole"
+    },
+    {
+      "name": "Revit 2027",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "C:\\Program Files\\Autodesk\\Revit 2027\\Revit.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
+      "preLaunchTask": "build-2027",
+      "console": "internalConsole"
+    },
+    {
+      "name": "Attach to Revit",
+      "type": "coreclr",
+      "request": "attach",
+      "processName": "Revit.exe"
+    }
+  ]
+}
