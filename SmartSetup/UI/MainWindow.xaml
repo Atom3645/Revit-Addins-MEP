@@ -1,0 +1,288 @@
+<Window x:Class="SmartSetup.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="9E SmartSetup - Batch Sheet Creator"
+        Height="700" Width="950"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5">
+
+    <Window.Resources>
+        <!-- Modern Button Style -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#2F5496"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1E3A6E"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#CCCCCC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Secondary Button Style -->
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#E7E6E6"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="3"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#D0D0D0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- DataGrid Cell Button Style -->
+        <Style x:Key="DataGridButton" TargetType="Button">
+            <Setter Property="Background" Value="#4A90D9"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="2"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#3A7BC8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0"
+                   Text="Create Sheets from Excel"
+                   FontSize="20"
+                   FontWeight="SemiBold"
+                   Foreground="#2F5496"
+                   Margin="0,0,0,10"/>
+
+        <!-- Settings Row -->
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Title Block Selection -->
+            <TextBlock Grid.Column="0"
+                       Text="Title Block:"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+            <ComboBox x:Name="TitleBlockComboBox"
+                      Grid.Column="1"
+                      Height="28"
+                      Margin="0,0,20,0"/>
+
+            <!-- Reference Sheet Selection -->
+            <TextBlock Grid.Column="2"
+                       Text="Reference Sheet:"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+            <ComboBox x:Name="ReferenceSheetComboBox"
+                      Grid.Column="3"
+                      Height="28"
+                      Margin="0,0,20,0"
+                      ToolTip="Select a sheet with well-placed views to use as alignment reference"/>
+
+            <!-- Import Buttons -->
+            <StackPanel Grid.Column="4" Orientation="Horizontal">
+                <Button x:Name="ImportButton"
+                        Content="📁 Import All"
+                        Style="{StaticResource ModernButton}"
+                        ToolTip="Import all sheets from Excel file"
+                        Click="ImportButton_Click"/>
+                <Button x:Name="PreviewButton"
+                        Content="👁 Preview"
+                        Style="{StaticResource SecondaryButton}"
+                        Margin="5,0,0,0"
+                        ToolTip="Preview Excel and select specific rows to import"
+                        Click="PreviewButton_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Data Grid -->
+        <DataGrid x:Name="SheetsDataGrid"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="True"
+                  CanUserDeleteRows="True"
+                  CanUserReorderColumns="False"
+                  HeadersVisibility="All"
+                  RowHeaderWidth="30"
+                  AlternatingRowBackground="#FAFAFA"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#E0E0E0"
+                  BorderBrush="#D0D0D0"
+                  BorderThickness="1">
+            <DataGrid.Columns>
+                <!-- Skip Checkbox -->
+                <DataGridCheckBoxColumn Header="Skip"
+                                        Binding="{Binding Skip, UpdateSourceTrigger=PropertyChanged}"
+                                        Width="50"/>
+
+                <!-- Sheet Number -->
+                <DataGridTextColumn Header="Sheet Number"
+                                    Binding="{Binding SheetNumber, UpdateSourceTrigger=PropertyChanged}"
+                                    Width="120"/>
+
+                <!-- Sheet Name -->
+                <DataGridTextColumn Header="Sheet Name"
+                                    Binding="{Binding SheetName, UpdateSourceTrigger=PropertyChanged}"
+                                    Width="*"/>
+
+                <!-- Matched Views Count -->
+                <DataGridTextColumn Header="Views"
+                                    Binding="{Binding ViewsDescription}"
+                                    IsReadOnly="True"
+                                    Width="100"/>
+
+                <!-- Select Views Button -->
+                <DataGridTemplateColumn Header="Select Views" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Select..."
+                                    Style="{StaticResource DataGridButton}"
+                                    Click="SelectViewsButton_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <!-- Status -->
+                <DataGridTextColumn Header="Status"
+                                    Binding="{Binding Status}"
+                                    IsReadOnly="True"
+                                    Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Action Buttons Row -->
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    Margin="0,10,0,0">
+            <Button x:Name="AddRowButton"
+                    Content=" + "
+                    Style="{StaticResource SecondaryButton}"
+                    FontWeight="Bold"
+                    Width="35"
+                    ToolTip="Add a row"
+                    Click="AddRowButton_Click"/>
+            <Button x:Name="RemoveRowButton"
+                    Content=" - "
+                    Style="{StaticResource SecondaryButton}"
+                    FontWeight="Bold"
+                    Width="35"
+                    Margin="5,0,0,0"
+                    ToolTip="Remove selected row"
+                    Click="RemoveRowButton_Click"/>
+            <Button x:Name="AutoMatchButton"
+                    Content="🔍 Auto-Match Views"
+                    Style="{StaticResource SecondaryButton}"
+                    Margin="15,0,0,0"
+                    ToolTip="Automatically find matching views based on sheet names"
+                    Click="AutoMatchButton_Click"/>
+            <Button x:Name="CreateViewsButton"
+                    Content="➕ Create Views"
+                    Style="{StaticResource SecondaryButton}"
+                    Margin="10,0,0,0"
+                    ToolTip="Create views for sheets that have no matching views"
+                    Click="CreateViewsButton_Click"/>
+            <Button x:Name="ViewMakerButton"
+                    Content="🔧 View Maker"
+                    Style="{StaticResource SecondaryButton}"
+                    Margin="10,0,0,0"
+                    ToolTip="Open View Maker for batch creating plans, 3D views, and duplicates"
+                    Click="ViewMakerButton_Click"/>
+            <Button x:Name="ClearButton"
+                    Content="Clear All"
+                    Style="{StaticResource SecondaryButton}"
+                    Margin="10,0,0,0"
+                    Click="ClearButton_Click"/>
+            <Button x:Name="ExportTemplateButton"
+                    Content="📄 Export Template"
+                    Style="{StaticResource SecondaryButton}"
+                    Margin="10,0,0,0"
+                    ToolTip="Export a sample Excel template"
+                    Click="ExportTemplateButton_Click"/>
+        </StackPanel>
+
+        <!-- Bottom Buttons -->
+        <Grid Grid.Row="4" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="StatusText"
+                       Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Foreground="#666666"/>
+
+            <Button x:Name="CreateButton"
+                    Grid.Column="1"
+                    Content="Create Sheets"
+                    Style="{StaticResource ModernButton}"
+                    Width="140"
+                    Click="CreateButton_Click"/>
+
+            <Button x:Name="CancelButton"
+                    Grid.Column="2"
+                    Content="Cancel"
+                    Style="{StaticResource SecondaryButton}"
+                    Width="80"
+                    Margin="10,0,0,0"
+                    Click="CancelButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>

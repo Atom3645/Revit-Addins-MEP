@@ -1,0 +1,168 @@
+<Window x:Class="SmartSetup.UI.ViewSelectionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Select Views for Sheet"
+        Height="550" Width="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5">
+
+    <Window.Resources>
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#2F5496"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1E3A6E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#E7E6E6"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="3"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#D0D0D0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0"
+                   x:Name="HeaderText"
+                   FontSize="16"
+                   FontWeight="SemiBold"
+                   Foreground="#2F5496"
+                   Margin="0,0,0,10"/>
+
+        <!-- Keywords -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Keywords: " FontWeight="SemiBold"/>
+            <TextBlock x:Name="KeywordsText" TextWrapping="Wrap" Foreground="#666666"/>
+        </StackPanel>
+
+        <!-- Filter -->
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="Filter:"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+            <TextBox x:Name="FilterTextBox"
+                     Grid.Column="1"
+                     Height="25"
+                     TextChanged="FilterTextBox_TextChanged"/>
+            <CheckBox x:Name="ShowAllCheckBox"
+                      Grid.Column="2"
+                      Content="Show all views"
+                      VerticalAlignment="Center"
+                      Margin="10,0,0,0"
+                      Checked="ShowAllCheckBox_Changed"
+                      Unchecked="ShowAllCheckBox_Changed"/>
+        </Grid>
+
+        <!-- Views List -->
+        <ListView x:Name="ViewsListView"
+                  Grid.Row="3"
+                  SelectionMode="Multiple"
+                  BorderBrush="#D0D0D0"
+                  BorderThickness="1">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="✓" Width="40">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding IsSelected}"
+                                          Click="ViewCheckBox_Click"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="View Name" Width="250"
+                                    DisplayMemberBinding="{Binding ViewName}"/>
+                    <GridViewColumn Header="Type" Width="100"
+                                    DisplayMemberBinding="{Binding ViewType}"/>
+                    <GridViewColumn Header="Match" Width="60"
+                                    DisplayMemberBinding="{Binding MatchScoreDisplay}"/>
+                    <GridViewColumn Header="Status" Width="100"
+                                    DisplayMemberBinding="{Binding PlacementStatus}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <!-- Bottom Buttons -->
+        <Grid Grid.Row="4" Margin="0,15,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <Button Content="Select All Matches"
+                        Style="{StaticResource SecondaryButton}"
+                        Click="SelectAllMatches_Click"/>
+                <Button Content="Clear Selection"
+                        Style="{StaticResource SecondaryButton}"
+                        Margin="10,0,0,0"
+                        Click="ClearSelection_Click"/>
+            </StackPanel>
+
+            <Button Grid.Column="2"
+                    Content="OK"
+                    Style="{StaticResource ModernButton}"
+                    Width="80"
+                    Click="OkButton_Click"/>
+
+            <Button Grid.Column="3"
+                    Content="Cancel"
+                    Style="{StaticResource SecondaryButton}"
+                    Width="80"
+                    Margin="10,0,0,0"
+                    Click="CancelButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>

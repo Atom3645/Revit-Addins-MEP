@@ -1,0 +1,132 @@
+<Window x:Class="SmartSetup.UI.ReferenceSheetDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Set Reference Sheet"
+        Height="400" Width="500"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5">
+
+    <Window.Resources>
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#2F5496"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1E3A6E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#E7E6E6"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="3"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#D0D0D0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0"
+                   Text="Select Reference Sheet"
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   Foreground="#2F5496"
+                   Margin="0,0,0,10"/>
+
+        <!-- Description -->
+        <TextBlock Grid.Row="1"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,15"
+                   Foreground="#666666">
+            Select a sheet with well-placed views. New sheets will use the same view positions
+            as a template for alignment.
+        </TextBlock>
+
+        <!-- Sheet List -->
+        <ListView x:Name="SheetsListView"
+                  Grid.Row="2"
+                  SelectionMode="Single"
+                  BorderBrush="#D0D0D0"
+                  BorderThickness="1">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Sheet Number" Width="100"
+                                    DisplayMemberBinding="{Binding SheetNumber}"/>
+                    <GridViewColumn Header="Sheet Name" Width="200"
+                                    DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Views" Width="80"
+                                    DisplayMemberBinding="{Binding ViewCount}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <!-- Info Panel -->
+        <Border Grid.Row="3"
+                Background="#E8F4FD"
+                BorderBrush="#B8D4E8"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="10"
+                Margin="0,10,0,0">
+            <StackPanel>
+                <TextBlock x:Name="InfoText"
+                           Text="Select a sheet to see view placement details."
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Bottom Buttons -->
+        <StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+            <Button Content="Set as Reference"
+                    Style="{StaticResource ModernButton}"
+                    Click="SetReferenceButton_Click"/>
+            <Button Content="Close"
+                    Style="{StaticResource SecondaryButton}"
+                    Margin="10,0,0,0"
+                    Click="CloseButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
